@@ -1,0 +1,1313 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>にゃーす♡くりにっく</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap');
+
+:root {
+
+  --pink:#f3b5ce;
+
+  --deep:#d97fa8;
+
+  --pale:#fff1f7;
+
+  --text:#966c80;
+
+}
+
+* { box-sizing:border-box; }
+
+body {
+
+  margin:0;
+
+  min-height:100vh;
+
+  font-family:'M PLUS Rounded 1c',sans-serif;
+
+  color:var(--text);
+
+  background:linear-gradient(135deg,#fff8fb,#fce4ef);
+
+}
+
+header {
+
+  text-align:center;
+
+  padding:27px 10px 18px;
+
+}
+
+.logo {
+
+  font-size:26px;
+
+  font-weight:800;
+
+  color:#df88af;
+
+}
+
+.subtitle {
+
+  font-size:10px;
+
+  letter-spacing:3px;
+
+}
+
+main {
+
+  width:min(92%,440px);
+
+  margin:auto;
+
+  padding-bottom:50px;
+
+}
+
+.panel {
+
+  background:#ffffffed;
+
+  border:2px solid white;
+
+  border-radius:23px;
+
+  padding:22px;
+
+  margin-bottom:17px;
+
+  box-shadow:0 7px 22px #d99bb52b;
+
+}
+
+h2 {
+
+  text-align:center;
+
+  color:var(--deep);
+
+  font-size:17px;
+
+  margin:0 0 18px;
+
+}
+
+input,select,textarea {
+
+  display:block;
+
+  width:100%;
+
+  padding:13px;
+
+  margin:8px 0;
+
+  border:1px solid #efc5d7;
+
+  border-radius:13px;
+
+  background:#fffafd;
+
+  font:inherit;
+
+  color:var(--text);
+
+}
+
+button {
+
+  width:100%;
+
+  padding:13px;
+
+  margin-top:10px;
+
+  border:0;
+
+  border-radius:30px;
+
+  background:linear-gradient(100deg,#f5b8d0,#dc87ae);
+
+  color:white;
+
+  font:inherit;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+}
+
+button.sub {
+
+  background:white;
+
+  border:1px solid #eab4cd;
+
+  color:var(--deep);
+
+}
+
+button.danger { background:#b87994; }
+
+button:disabled { opacity:.5; }
+
+.hidden { display:none!important; }
+
+.status {
+
+  text-align:center;
+
+  font-size:12px;
+
+  white-space:pre-wrap;
+
+  margin-top:10px;
+
+}
+
+.card {
+
+  position:relative;
+
+  overflow:hidden;
+
+  border:2px solid white;
+
+  border-radius:25px;
+
+  padding:23px 18px;
+
+  background:linear-gradient(145deg,#fffaff,#f7d5e5);
+
+  box-shadow:0 7px 18px #d99ab944;
+
+}
+
+.ears {
+
+  display:flex;
+
+  justify-content:center;
+
+  gap:65px;
+
+  font-size:28px;
+
+}
+
+.card-title {
+
+  text-align:center;
+
+  font-size:19px;
+
+  font-weight:800;
+
+  color:#d77da5;
+
+}
+
+.card-sub {
+
+  text-align:center;
+
+  font-size:10px;
+
+  letter-spacing:2px;
+
+  margin-bottom:20px;
+
+}
+
+.card-info {
+
+  position:relative;
+
+  z-index:1;
+
+  padding:12px;
+
+  margin:8px 0;
+
+  border-radius:12px;
+
+  background:#ffffffc9;
+
+  font-size:13px;
+
+  overflow-wrap:anywhere;
+
+}
+
+.points {
+
+  position:relative;
+
+  z-index:1;
+
+  text-align:center;
+
+  margin-top:17px;
+
+  color:#d77da5;
+
+}
+
+.points strong {
+
+  display:block;
+
+  font-size:39px;
+
+}
+
+.notice {
+
+  background:#fff4f9;
+
+  border-left:4px solid #e8a4c2;
+
+  border-radius:10px;
+
+  padding:13px;
+
+  margin:10px 0;
+
+  font-size:13px;
+
+  white-space:pre-wrap;
+
+  overflow-wrap:anywhere;
+
+}
+
+.notice small {
+
+  display:block;
+
+  color:#b98ca2;
+
+  margin-bottom:6px;
+
+}
+
+.member-row {
+
+  padding:13px;
+
+  margin:10px 0;
+
+  border:1px solid #f0cddd;
+
+  border-radius:14px;
+
+  font-size:13px;
+
+}
+
+.member-row input {
+
+  margin-top:10px;
+
+}
+
+.float {
+
+  position:fixed;
+
+  bottom:-40px;
+
+  pointer-events:none;
+
+  z-index:-1;
+
+  animation:rise 9s linear infinite;
+
+  opacity:0;
+
+}
+
+@keyframes rise {
+
+  0% { transform:translateY(0) rotate(0);opacity:0; }
+
+  15% { opacity:.6; }
+
+  85% { opacity:.5; }
+
+  100% { transform:translateY(-110vh) rotate(40deg);opacity:0; }
+
+}
+
+footer {
+
+  text-align:center;
+
+  font-size:11px;
+
+  padding:20px;
+
+  color:#bd96a9;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">🐱 にゃーす♡くりにっく</div>
+
+  <div class="subtitle">NYAAS CLINIC</div>
+
+</header>
+
+<main>
+
+<!-- 登録・管理者ログイン -->
+
+<div id="authArea">
+
+<section class="panel" id="registerArea">
+
+<h2>♡ 新規会員登録 ♡</h2>
+
+<p style="text-align:center;font-size:12px">
+
+ご来院ありがとうございます 🎀
+
+</p>
+
+<label>会員種別</label>
+
+<select id="role">
+
+<option value="customer">🎀 お客さん</option>
+
+<option value="cast">🐱 キャスト</option>
+
+</select>
+
+<label>お名前</label>
+
+<input id="name" placeholder="お名前を入力">
+
+<label>ふりがな</label>
+
+<input id="furigana" placeholder="ふりがなを入力">
+
+<button id="registerBtn">診察券を発行する ♡</button>
+
+<div id="registerStatus" class="status"></div>
+
+</section>
+
+<section class="panel">
+
+<h2>🔐 管理者専用ログイン</h2>
+
+<input id="adminEmail" type="email" placeholder="メールアドレス">
+
+<input id="adminPassword" type="password" placeholder="パスワード">
+
+<button id="adminLoginBtn">管理者ページへ</button>
+
+<div id="adminStatus" class="status"></div>
+
+</section>
+
+</div>
+
+<!-- 会員ページ -->
+
+<div id="memberArea" class="hidden">
+
+<section class="panel">
+
+<h2>♡ MY 診察券 ♡</h2>
+
+<div class="card">
+
+<div class="ears">🐱 🎀 🐱</div>
+
+<div class="card-title">にゃーす♡くりにっく</div>
+
+<div class="card-sub">PATIENT'S CARD</div>
+
+<div class="card-info">
+
+<b>会員種別：</b><span id="memberRole"></span>
+
+</div>
+
+<div class="card-info">
+
+<b>お名前：</b><span id="memberName"></span>
+
+</div>
+
+<div class="card-info">
+
+<b>ふりがな：</b><span id="memberFurigana"></span>
+
+</div>
+
+<div class="points">
+
+♡ 保有ポイント ♡
+
+<strong id="memberPoints">0</strong>
+
+<small>POINTS</small>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>📢 お知らせ</h2>
+
+<div id="memberNotices"></div>
+
+</section>
+
+<button class="sub" id="toAdminLoginBtn">
+
+管理者ログイン
+
+</button>
+
+</div>
+
+<!-- 管理者ページ -->
+
+<div id="adminArea" class="hidden">
+
+<section class="panel">
+
+<h2>🔐 管理者ページ</h2>
+
+<p style="text-align:center;font-size:12px">
+
+運営専用管理画面
+
+</p>
+
+</section>
+
+<section class="panel">
+
+<h2>♡ 会員・ポイント管理 ♡</h2>
+
+<div id="userList">読み込み中...</div>
+
+</section>
+
+<section class="panel">
+
+<h2>📢 お知らせ管理</h2>
+
+<input id="noticeTitle" placeholder="タイトル">
+
+<textarea id="noticeBody" rows="4"
+
+placeholder="お知らせ内容を入力"></textarea>
+
+<button id="addNoticeBtn">お知らせを投稿する ♡</button>
+
+<div id="noticeStatus" class="status"></div>
+
+<div id="adminNotices"></div>
+
+</section>
+
+<button class="danger" id="adminLogoutBtn">
+
+管理者ログアウト
+
+</button>
+
+</div>
+
+<div id="globalStatus" class="status"></div>
+
+</main>
+
+<footer>
+
+© にゃーす♡くりにっく
+
+<br>Thank you for visiting ♡
+
+</footer>
+
+<script type="module">
+
+import {
+
+ initializeApp
+
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+
+ getAuth,
+
+ onAuthStateChanged,
+
+ signInAnonymously,
+
+ signInWithEmailAndPassword,
+
+ signOut,
+
+ setPersistence,
+
+ browserLocalPersistence
+
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+
+ getFirestore,
+
+ doc,
+
+ getDoc,
+
+ setDoc,
+
+ collection,
+
+ getDocs,
+
+ addDoc,
+
+ updateDoc,
+
+ deleteDoc,
+
+ serverTimestamp,
+
+ query,
+
+ orderBy
+
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+// Firebase設定
+
+const firebaseConfig = {
+
+ apiKey:"AIzaSyD-P7Wx5lNFiyuVFjUnJElM8CmerbnFplY",
+
+ authDomain:"nyaas-clinic.firebaseapp.com",
+
+ projectId:"nyaas-clinic",
+
+ storageBucket:"nyaas-clinic.firebasestorage.app",
+
+ messagingSenderId:"1025539467807",
+
+ appId:"1:1025539467807:web:ab3075af0a351f983ac32a",
+
+ measurementId:"G-B6V61X8GMH"
+
+};
+
+// 管理者UID 設定済み
+
+const ADMIN_UID = "1fsOYfqlq7aYyBZxMZFgJaxrTpq2";
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let currentProfile = null;
+
+let handlingAuth = false;
+
+function show(area) {
+
+ ["authArea","memberArea","adminArea"].forEach(id => {
+
+  $(id).classList.add("hidden");
+
+ });
+
+ $(area).classList.remove("hidden");
+
+}
+
+function message(id,text) {
+
+ $(id).textContent = text;
+
+}
+
+function errorText(error) {
+
+ const known = {
+
+  "auth/invalid-credential":"メールアドレスまたはパスワードが違います。",
+
+  "auth/user-not-found":"アカウントが見つかりません。",
+
+  "auth/wrong-password":"パスワードが違います。",
+
+  "auth/operation-not-allowed":"Firebaseの認証設定を確認してください。",
+
+  "permission-denied":"アクセス権限がありません。",
+
+  "auth/network-request-failed":"通信エラーです。"
+
+ };
+
+ return known[error.code] || error.message || "エラーが発生しました。";
+
+}
+
+function requireAdmin() {
+
+ const user = auth.currentUser;
+
+ if (!user || user.isAnonymous || user.uid !== ADMIN_UID) {
+
+  throw new Error("管理者権限がありません。");
+
+ }
+
+}
+
+// 会員登録
+
+$("registerBtn").onclick = async () => {
+
+ const name = $("name").value.trim();
+
+ const furigana = $("furigana").value.trim();
+
+ const role = $("role").value;
+
+ if (!name || !furigana) {
+
+  message("registerStatus","名前とふりがなを入力してください。");
+
+  return;
+
+ }
+
+ if (name.length > 40 || furigana.length > 60) {
+
+  message("registerStatus","入力文字数が多すぎます。");
+
+  return;
+
+ }
+
+ $("registerBtn").disabled = true;
+
+ try {
+
+  let user = auth.currentUser;
+
+  if (!user) {
+
+   const result = await signInAnonymously(auth);
+
+   user = result.user;
+
+  }
+
+  if (!user.isAnonymous) {
+
+   throw new Error("会員用の画面から登録してください。");
+
+  }
+
+  const ref = doc(db,"users",user.uid);
+
+  const existing = await getDoc(ref);
+
+  if (existing.exists()) {
+
+   throw new Error("この端末には登録済みの診察券があります。");
+
+  }
+
+  await setDoc(ref,{
+
+   name,
+
+   furigana,
+
+   role,
+
+   points:0,
+
+   createdAt:serverTimestamp()
+
+  });
+
+  currentProfile = {
+
+   name,furigana,role,points:0
+
+  };
+
+  renderMember();
+
+  show("memberArea");
+
+  await loadNotices(false);
+
+ } catch(error) {
+
+  message("registerStatus",errorText(error));
+
+ } finally {
+
+  $("registerBtn").disabled = false;
+
+ }
+
+};
+
+// 診察券表示
+
+function renderMember() {
+
+ if (!currentProfile) return;
+
+ $("memberName").textContent = currentProfile.name;
+
+ $("memberFurigana").textContent = currentProfile.furigana;
+
+ $("memberRole").textContent =
+
+  currentProfile.role === "cast" ? "キャスト" : "お客さん";
+
+ $("memberPoints").textContent =
+
+  Number(currentProfile.points || 0).toLocaleString();
+
+}
+
+// 認証状態確認
+
+onAuthStateChanged(auth,async user => {
+
+ if (handlingAuth) return;
+
+ handlingAuth = true;
+
+ try {
+
+  if (!user) {
+
+   show("authArea");
+
+   return;
+
+  }
+
+  if (!user.isAnonymous && user.uid === ADMIN_UID) {
+
+   show("adminArea");
+
+   await loadUsers();
+
+   await loadNotices(true);
+
+   return;
+
+  }
+
+  if (!user.isAnonymous) {
+
+   await signOut(auth);
+
+   return;
+
+  }
+
+  const snap = await getDoc(doc(db,"users",user.uid));
+
+  if (snap.exists()) {
+
+   currentProfile = snap.data();
+
+   renderMember();
+
+   show("memberArea");
+
+   await loadNotices(false);
+
+  } else {
+
+   currentProfile = null;
+
+   show("authArea");
+
+  }
+
+ } catch(error) {
+
+  message("globalStatus",errorText(error));
+
+ } finally {
+
+  handlingAuth = false;
+
+ }
+
+});
+
+// 会員情報の更新
+
+async function refreshMember() {
+
+ const user = auth.currentUser;
+
+ if (!user || !user.isAnonymous) return;
+
+ const snap = await getDoc(doc(db,"users",user.uid));
+
+ if (!snap.exists()) return;
+
+ currentProfile = snap.data();
+
+ renderMember();
+
+}
+
+// 管理者ログイン
+
+$("adminLoginBtn").onclick = async () => {
+
+ const email = $("adminEmail").value.trim();
+
+ const password = $("adminPassword").value;
+
+ if (!email || !password) {
+
+  message("adminStatus","メールアドレスとパスワードを入力してください。");
+
+  return;
+
+ }
+
+ $("adminLoginBtn").disabled = true;
+
+ try {
+
+  const result = await signInWithEmailAndPassword(
+
+   auth,email,password
+
+  );
+
+  if (result.user.uid !== ADMIN_UID) {
+
+   await signOut(auth);
+
+   await signInAnonymously(auth);
+
+   throw new Error("このアカウントには管理者権限がありません。");
+
+  }
+
+ } catch(error) {
+
+  message("adminStatus",errorText(error));
+
+ } finally {
+
+  $("adminLoginBtn").disabled = false;
+
+ }
+
+};
+
+// 管理者への切り替え
+
+$("toAdminLoginBtn").onclick = () => {
+
+ show("authArea");
+
+};
+
+// 会員一覧
+
+async function loadUsers() {
+
+ requireAdmin();
+
+ const snap = await getDocs(collection(db,"users"));
+
+ const area = $("userList");
+
+ area.replaceChildren();
+
+ if (snap.empty) {
+
+  area.textContent = "会員はまだ登録されていません。";
+
+  return;
+
+ }
+
+ snap.forEach(item => {
+
+  const data = item.data();
+
+  const row = document.createElement("div");
+
+  row.className = "member-row";
+
+  const title = document.createElement("b");
+
+  title.textContent =
+
+   data.name + "（" +
+
+   (data.role === "cast" ? "キャスト" : "お客さん") +
+
+   "）";
+
+  const furigana = document.createElement("div");
+
+  furigana.textContent = data.furigana;
+
+  const points = document.createElement("div");
+
+  points.textContent = "現在のポイント：" + (data.points || 0) + " pt";
+
+  const input = document.createElement("input");
+
+  input.type = "number";
+
+  input.min = "0";
+
+  input.step = "1";
+
+  input.value = Number(data.points || 0);
+
+  input.placeholder = "変更後のポイント";
+
+  const button = document.createElement("button");
+
+  button.textContent = "ポイントを更新";
+
+  button.onclick = async () => {
+
+   try {
+
+    requireAdmin();
+
+    const value = Number(input.value);
+
+    if (!Number.isSafeInteger(value) || value < 0) {
+
+     alert("0以上の整数を入力してください。");
+
+     return;
+
+    }
+
+    await updateDoc(doc(db,"users",item.id),{
+
+     points:value
+
+    });
+
+    alert("ポイントを更新しました♡");
+
+    await loadUsers();
+
+   } catch(error) {
+
+    alert(errorText(error));
+
+   }
+
+  };
+
+  row.append(title,furigana,points,input,button);
+
+  area.append(row);
+
+ });
+
+}
+
+// お知らせ取得
+
+async function loadNotices(admin) {
+
+ const area = admin ? $("adminNotices") : $("memberNotices");
+
+ area.replaceChildren();
+
+ const q = query(
+
+  collection(db,"notices"),
+
+  orderBy("createdAt","desc")
+
+ );
+
+ const snap = await getDocs(q);
+
+ if (snap.empty) {
+
+  area.textContent = "現在お知らせはありません♡";
+
+  return;
+
+ }
+
+ snap.forEach(item => {
+
+  const data = item.data();
+
+  const box = document.createElement("div");
+
+  box.className = "notice";
+
+  const date = document.createElement("small");
+
+  date.textContent = data.createdAt?.toDate
+
+   ? data.createdAt.toDate().toLocaleDateString("ja-JP")
+
+   : "日付未設定";
+
+  const title = document.createElement("b");
+
+  title.textContent = data.title || "お知らせ";
+
+  const body = document.createElement("div");
+
+  body.textContent = data.body || "";
+
+  box.append(date,title,body);
+
+  if (admin) {
+
+   const edit = document.createElement("button");
+
+   edit.className = "sub";
+
+   edit.textContent = "編集";
+
+   edit.onclick = async () => {
+
+    const newTitle = prompt("タイトル",data.title || "");
+
+    if (newTitle === null) return;
+
+    const newBody = prompt("内容",data.body || "");
+
+    if (newBody === null) return;
+
+    try {
+
+     requireAdmin();
+
+     await updateDoc(doc(db,"notices",item.id),{
+
+      title:newTitle.trim(),
+
+      body:newBody.trim()
+
+     });
+
+     await loadNotices(true);
+
+    } catch(error) {
+
+     alert(errorText(error));
+
+    }
+
+   };
+
+   const remove = document.createElement("button");
+
+   remove.className = "danger";
+
+   remove.textContent = "削除";
+
+   remove.onclick = async () => {
+
+    if (!confirm("このお知らせを削除しますか？")) return;
+
+    try {
+
+     requireAdmin();
+
+     await deleteDoc(doc(db,"notices",item.id));
+
+     await loadNotices(true);
+
+    } catch(error) {
+
+     alert(errorText(error));
+
+    }
+
+   };
+
+   box.append(edit,remove);
+
+  }
+
+  area.append(box);
+
+ });
+
+}
+
+// お知らせ投稿
+
+$("addNoticeBtn").onclick = async () => {
+
+ const title = $("noticeTitle").value.trim();
+
+ const body = $("noticeBody").value.trim();
+
+ if (!title || !body) {
+
+  message("noticeStatus","タイトルと内容を入力してください。");
+
+  return;
+
+ }
+
+ try {
+
+  requireAdmin();
+
+  await addDoc(collection(db,"notices"),{
+
+   title,
+
+   body,
+
+   createdAt:serverTimestamp()
+
+  });
+
+  $("noticeTitle").value = "";
+
+  $("noticeBody").value = "";
+
+  message("noticeStatus","投稿しました♡");
+
+  await loadNotices(true);
+
+ } catch(error) {
+
+  message("noticeStatus",errorText(error));
+
+ }
+
+};
+
+// 管理者ログアウト
+
+$("adminLogoutBtn").onclick = async () => {
+
+ try {
+
+  await signOut(auth);
+
+  await signInAnonymously(auth);
+
+  show("authArea");
+
+ } catch(error) {
+
+  message("globalStatus",errorText(error));
+
+ }
+
+};
+
+// 背景アニメーション
+
+const decorations = ["♡","🎀","💕","✧","🩷"];
+
+for(let i=0;i<16;i++) {
+
+ const el = document.createElement("div");
+
+ el.className = "float";
+
+ el.textContent = decorations[i % decorations.length];
+
+ el.style.left = Math.random()*100 + "vw";
+
+ el.style.animationDelay = Math.random()*8 + "s";
+
+ el.style.animationDuration = (7+Math.random()*5) + "s";
+
+ el.style.fontSize = (15+Math.random()*17) + "px";
+
+ document.body.append(el);
+
+}
+
+// 認証状態の保存設定
+
+await setPersistence(auth,browserLocalPersistence);
+
+// 初回アクセス時の匿名認証
+
+if(!auth.currentUser) {
+
+ try {
+
+  await signInAnonymously(auth);
+
+ } catch(error) {
+
+  message("globalStatus",errorText(error));
+
+ }
+
+}
+
+</script>
+
+</body>
+
+</html>
